@@ -1,0 +1,21 @@
+{
+  "items": [
+    { "id": "A001", "name": "Sarah", "branchId": "B001" },
+    { "id": "A002", "name": "James", "branchId": "B001" },
+    { "id": "A003", "name": "Wanjiru", "branchId": "B001" },
+    { "id": "A004", "name": "Michael", "branchId": "B001" },
+    { "id": "A005", "name": "Amina", "branchId": "B001" },
+    { "id": "A006", "name": "Peter", "branchId": "B001" },
+
+    { "id": "A007", "name": "Grace", "branchId": "B002" },
+    { "id": "A008", "name": "Daniel", "branchId": "B002" },
+    { "id": "A009", "name": "Mercy", "branchId": "B002" },
+    { "id": "A010", "name": "Ben", "branchId": "B002" },
+    { "id": "A011", "name": "Esther", "branchId": "B002" },
+
+    { "id": "A012", "name": "Tom", "branchId": "B003" },
+    { "id": "A013", "name": "Lydia", "branchId": "B003" },
+    { "id": "A014", "name": "Kevin", "branchId": "B003" },
+    { "id": "A015", "name": "Sam", "branchId": "B003" }
+  ]
+}

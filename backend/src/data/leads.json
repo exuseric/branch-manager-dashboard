@@ -1,0 +1,61 @@
+{
+  "leads": [
+    {
+      "date": "2025-11-01",
+      "agentId": "A001",
+      "branchId": "B001",
+      "productId": "P001",
+      "status": "Contacted",
+      "value": 5000
+    },
+    {
+      "date": "2025-11-02",
+      "agentId": "A002",
+      "branchId": "B002",
+      "productId": "P002",
+      "status": "Qualified",
+      "value": 1200
+    },
+    {
+      "date": "2025-11-03",
+      "agentId": "A003",
+      "branchId": "B001",
+      "productId": "P001",
+      "status": "Closed Won",
+      "value": 75000
+    },
+    { "date": "2025-11-03", "agentId": "A004", "branchId": "B003", "productId": "P003", "status": "New", "value": 300 },
+    {
+      "date": "2025-11-04",
+      "agentId": "A001",
+      "branchId": "B002",
+      "productId": "P002",
+      "status": "Contacted",
+      "value": 800
+    },
+    {
+      "date": "2025-11-05",
+      "agentId": "A002",
+      "branchId": "B001",
+      "productId": "P001",
+      "status": "Closed Lost",
+      "value": 0
+    },
+    {
+      "date": "2025-11-06",
+      "agentId": "A003",
+      "branchId": "B003",
+      "productId": "P003",
+      "status": "Qualified",
+      "value": 1500
+    },
+    {
+      "date": "2025-11-07",
+      "agentId": "A004",
+      "branchId": "B001",
+      "productId": "P001",
+      "status": "Closed Won",
+      "value": 92000
+    }
+  ]
+}
