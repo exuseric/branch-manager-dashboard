@@ -65,14 +65,14 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
           <Image src="/logo.png" alt="Avatar" width={135} height={49} />
         </div>
       </SidebarHeader>
-      <SidebarContent className="bg-white">
-        <SidebarGroup className="mt-4">
+      <SidebarContent className="bg-white px-0">
+        <SidebarGroup className="mt-4 px-1">
           <SidebarGroupContent>
             <SidebarMenu className="gap-y-4">
               {data.nav.map((item) => (
                 <SidebarMenuItem key={item.title}>
                   <SidebarMenuButton asChild>
-                    <Link href={item.url} className="py-3 px-4 h-10">
+                    <Link href={item.url} className="py-3 px-2 h-10">
                       {item.title}
                       <Activity mode={item.hasBadge ? "visible" : "hidden"}>
                         {item.identifier === "assigned-leads-count" && (

@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Providers from "@/app/providers";
 import { AppSidebar } from "@/components/app-sidebar";
+import AppTopbar from "@/components/app-topbar/app-topbar";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -29,7 +30,10 @@ export default function RootLayout({
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         <Providers>
           <AppSidebar />
-          <main className="w-full bg-neutral-50">{children}</main>
+          <main className="w-full bg-neutral-50 isolate">
+            <AppTopbar />
+            {children}
+          </main>
         </Providers>
       </body>
     </html>
