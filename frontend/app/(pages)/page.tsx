@@ -3,6 +3,7 @@ import InfoBanner from "@/app/(pages)/(homepage)/components/info-banner/info-ban
 import LeadsByBranch from "@/app/(pages)/(homepage)/components/leads-by-branch/leads-by-branch";
 import RevenueByBranch from "@/app/(pages)/(homepage)/components/revenue-by-branch/revenue-by-branch";
 import StatsBanner from "@/app/(pages)/(homepage)/components/stats-banner/stats-banner";
+import AgentPerformance from "@/app/(pages)/(homepage)/components/agent-performance/agent-performance";
 
 export default function Home() {
   return (
@@ -12,6 +13,7 @@ export default function Home() {
       <InfoBanner />
       <LeadsByBranch />
       <RevenueByBranch />
+      <AgentPerformance />
     </section>
   );
 }
