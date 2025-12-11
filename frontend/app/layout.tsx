@@ -30,7 +30,7 @@ export default function RootLayout({
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         <Providers>
           <AppSidebar />
-          <main className="w-full bg-neutral-50 isolate">
+          <main className="w-full bg-neutral-50 isolate h-full">
             <AppTopbar />
             {children}
           </main>
