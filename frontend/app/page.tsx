@@ -1,4 +1,5 @@
 import GlobalFilter from "@/components/global-filter/global-filter";
+import InfoBanner from "@/components/info-banner/info-banner";
 import StatsBanner from "@/components/stats-banner/stats-banner";
 
 export default function Home() {
@@ -6,6 +7,7 @@ export default function Home() {
     <section className="flex flex-col items-center justify-start gap-y-4 min-h-screen w-full h-full py-8 isolate container">
       <GlobalFilter />
       <StatsBanner />
+      <InfoBanner />
     </section>
   );
 }
