@@ -10,10 +10,27 @@ type chartData = {
   }[];
 };
 
-export default function LineChart({ data }: { data: chartData[] }) {
+export default function LineChart({ data, legend = true }: { data: chartData[]; legend?: boolean }) {
   const TICK_STEP = 1000;
   const maxY = Math.max(...data.flatMap((series) => series.data.map((point) => point.y)));
   const ticks = Array.from({ length: Math.ceil(maxY / TICK_STEP) + 1 }, (_, i) => i * TICK_STEP);
+
+  const legendConfig = legend
+    ? {
+        legends: [
+          {
+            anchor: "center",
+            direction: "row",
+            translateX: 0,
+            translateY: -132,
+            itemWidth: 80,
+            itemHeight: 22,
+            symbolSize: 10,
+            symbolShape: "circle",
+          },
+        ],
+      }
+    : {};
 
   return (
     <Line
@@ -35,18 +52,7 @@ export default function LineChart({ data }: { data: chartData[] }) {
       enableTouchCrosshair={true}
       useMesh={true}
       colors={(data) => data.color}
-      legends={[
-        {
-          anchor: "center",
-          direction: "row",
-          translateX: 0,
-          translateY: -132,
-          itemWidth: 80,
-          itemHeight: 22,
-          symbolSize: 10,
-          symbolShape: "circle",
-        },
-      ]}
+      {...legendConfig}
     />
   );
 }

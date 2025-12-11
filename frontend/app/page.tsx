@@ -1,6 +1,7 @@
 import GlobalFilter from "@/components/global-filter/global-filter";
 import InfoBanner from "@/components/info-banner/info-banner";
 import LeadsByBranch from "@/components/leads-by-branch/leads-by-branch";
+import RevenueByBranch from "@/components/revenue-by-branch/revenue-by-branch";
 import StatsBanner from "@/components/stats-banner/stats-banner";
 
 export default function Home() {
@@ -10,6 +11,7 @@ export default function Home() {
       <StatsBanner />
       <InfoBanner />
       <LeadsByBranch />
+      <RevenueByBranch />
     </section>
   );
 }

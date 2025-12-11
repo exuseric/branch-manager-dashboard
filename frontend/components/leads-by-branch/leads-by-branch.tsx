@@ -1,8 +1,14 @@
+import { ChartSectionHeader, Heading } from "@/components/shared/chart-section-header";
+import {
+  DataSection,
+  LeftSection,
+  RightSection,
+  SectionFilters,
+  SectionHeader,
+} from "@/components/shared/data-section";
 import DonutChart from "@/components/shared/donut-chart";
-import LineChart from "@/components/shared/line-chart";
 import DropdownFilter from "@/components/shared/dropdown-filter";
-import { Button } from "@/components/ui/button";
-import { Download } from "lucide-react";
+import LineChart from "@/components/shared/line-chart";
 
 const donutChartData = [
   {
@@ -62,35 +68,28 @@ export const lineChartData = [
 
 export default function LeadsByBranch() {
   return (
-    <div className="chart-banner">
-      <div className="chart min-h-60 p-4">
-        <header className="flex flex-row justify-between items-center w-full">
-          <h3 className="text-lg font-normal">Leads Status</h3>
-          <div className="flex flex-row items-center justify-end gap-x-4">
+    <DataSection>
+      <LeftSection>
+        <SectionHeader>
+          <h3>Leads by branch</h3>
+          <SectionFilters>
             <DropdownFilter label="Branch" />
             <DropdownFilter label="Filter By..." />
-            <Button size="icon">
-              <Download />
-            </Button>
-          </div>
-        </header>
+          </SectionFilters>
+        </SectionHeader>
         <LineChart data={lineChartData} />
-      </div>
-
-      <div className="chart min-h-60 h-max py-3 px-4 border-l border-l-neutral-200">
-        <header className="flex flex-row justify-between items-center pb-4">
-          <h3 className="text-lg font-normal">Leads Status</h3>
-          <div className="flex flex-row items-center justify-end gap-x-4">
+      </LeftSection>
+      <RightSection>
+        <ChartSectionHeader>
+          <Heading>
+            <h3>Leads Status</h3>
             <p className="uppercase text-sm">
               Total Leads: {donutChartData.reduce((acc, curr) => acc + curr.value, 0)}
             </p>
-            <Button size="icon">
-              <Download />
-            </Button>
-          </div>
-        </header>
+          </Heading>
+        </ChartSectionHeader>
         <DonutChart data={donutChartData} />
-      </div>
-    </div>
+      </RightSection>
+    </DataSection>
   );
 }
