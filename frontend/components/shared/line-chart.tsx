@@ -1,0 +1,52 @@
+"use client";
+
+import { Line } from "@nivo/line";
+type chartData = {
+  id: string;
+  color: string;
+  data: {
+    x: string;
+    y: number;
+  }[];
+};
+
+export default function LineChart({ data }: { data: chartData[] }) {
+  const TICK_STEP = 1000;
+  const maxY = Math.max(...data.flatMap((series) => series.data.map((point) => point.y)));
+  const ticks = Array.from({ length: Math.ceil(maxY / TICK_STEP) + 1 }, (_, i) => i * TICK_STEP);
+
+  return (
+    <Line
+      data={data}
+      width={800}
+      height={300}
+      margin={{ top: 60, right: 10, bottom: 40, left: 30 }}
+      yScale={{
+        type: "linear",
+        min: 0,
+        max: maxY,
+        reverse: false,
+      }}
+      curve="cardinal"
+      axisLeft={{ tickSize: 0, tickPadding: 8, format: (v) => `${v / 1000}K`, tickValues: ticks }}
+      enableGridX={false}
+      lineWidth={8}
+      enablePoints={false}
+      enableTouchCrosshair={true}
+      useMesh={true}
+      colors={(data) => data.color}
+      legends={[
+        {
+          anchor: "center",
+          direction: "row",
+          translateX: 0,
+          translateY: -132,
+          itemWidth: 80,
+          itemHeight: 22,
+          symbolSize: 10,
+          symbolShape: "circle",
+        },
+      ]}
+    />
+  );
+}
