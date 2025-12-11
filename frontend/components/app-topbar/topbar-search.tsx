@@ -11,15 +11,15 @@ export default function TopbarSearch() {
   };
 
   return (
-    <div className="search-component border border-neutral-300 rounded-full min-w-3/4 relative isolate">
+    <form className="search-component border border-neutral-300 rounded-full w-full h-max relative isolate">
       <Search size={18} className="absolute left-3 top-1/2 transform -translate-y-1/2 text-neutral-300" />
       <input
-        type="text"
+        type="search"
         placeholder="Search..."
         value={query}
         onChange={handleSearch}
-        className="pl-10 pr-4 py-2 w-full outline-none"
+        className="pl-10 pr-4 py-2 w-full rounded-full"
       />
-    </div>
+    </form>
   );
 }
