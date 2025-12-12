@@ -1,14 +1,12 @@
 import { serve } from "@hono/node-server";
 import { Hono } from "hono";
 import { cors } from "hono/cors";
+import dashboard from "@/routes/dashboard.ts";
 
 const app = new Hono();
 app.use("/api/*", cors());
 
-app.get("/api/dashboard", (c) => {
-  const params = c.req.query();
-  return c.json(params);
-});
+app.route("/", dashboard);
 
 serve(
   {

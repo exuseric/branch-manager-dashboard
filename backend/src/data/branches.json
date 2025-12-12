@@ -1,7 +1,7 @@
 {
-  "items": [
-    { "id": "B001", "name": "Nairobi" },
-    { "id": "B002", "name": "Mombasa" },
-    { "id": "B003", "name": "Kisumu" }
+  "branches": [
+    { "id": 1, "name": "Nairobi" },
+    { "id": 2, "name": "Mombasa" },
+    { "id": 3, "name": "Kisumu" }
   ]
 }

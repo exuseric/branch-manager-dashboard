@@ -1,7 +1,7 @@
 {
   "products": [
     {
-      "id": "P001",
+      "id": 1,
       "name": "Personal Loan",
       "category": "Loans",
       "segment": "Retail",
@@ -9,7 +9,7 @@
       "revenuePerConversion": 15000
     },
     {
-      "id": "P002",
+      "id": 2,
       "name": "Car Loan",
       "category": "Loans",
       "segment": "Retail",
@@ -17,7 +17,7 @@
       "revenuePerConversion": 35000
     },
     {
-      "id": "P003",
+      "id": 3,
       "name": "Mortgage",
       "category": "Loans",
       "segment": "High Value",
@@ -25,7 +25,7 @@
       "revenuePerConversion": 90000
     },
     {
-      "id": "P004",
+      "id": 4,
       "name": "Credit Card",
       "category": "Cards",
       "segment": "Retail",
@@ -33,7 +33,7 @@
       "revenuePerConversion": 8000
     },
     {
-      "id": "P005",
+      "id": 5,
       "name": "Savings Account",
       "category": "Accounts",
       "segment": "Retail",
@@ -41,7 +41,7 @@
       "revenuePerConversion": 0
     },
     {
-      "id": "P006",
+      "id": 6,
       "name": "Business Account",
       "category": "Accounts",
       "segment": "SME",
@@ -49,7 +49,7 @@
       "revenuePerConversion": 0
     },
     {
-      "id": "P007",
+      "id": 7,
       "name": "SME Working Capital Loan",
       "category": "Loans",
       "segment": "SME",

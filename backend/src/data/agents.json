@@ -1,21 +1,21 @@
 {
-  "items": [
-    { "id": "A001", "name": "Sarah", "branchId": "B001" },
-    { "id": "A002", "name": "James", "branchId": "B001" },
-    { "id": "A003", "name": "Wanjiru", "branchId": "B001" },
-    { "id": "A004", "name": "Michael", "branchId": "B001" },
-    { "id": "A005", "name": "Amina", "branchId": "B001" },
-    { "id": "A006", "name": "Peter", "branchId": "B001" },
+  "agents": [
+    { "id": 1, "name": "Sarah", "branchId": 1 },
+    { "id": 2, "name": "James", "branchId": 1 },
+    { "id": 3, "name": "Wanjiru", "branchId": 1 },
+    { "id": 4, "name": "Michael", "branchId": 1 },
+    { "id": 5, "name": "Amina", "branchId": 1 },
+    { "id": 6, "name": "Peter", "branchId": 1 },
 
-    { "id": "A007", "name": "Grace", "branchId": "B002" },
-    { "id": "A008", "name": "Daniel", "branchId": "B002" },
-    { "id": "A009", "name": "Mercy", "branchId": "B002" },
-    { "id": "A010", "name": "Ben", "branchId": "B002" },
-    { "id": "A011", "name": "Esther", "branchId": "B002" },
+    { "id": 7, "name": "Grace", "branchId": 2 },
+    { "id": 8, "name": "Daniel", "branchId": 2 },
+    { "id": 9, "name": "Mercy", "branchId": 2 },
+    { "id": 10, "name": "Ben", "branchId": 2 },
+    { "id": 11, "name": "Esther", "branchId": 2 },
 
-    { "id": "A012", "name": "Tom", "branchId": "B003" },
-    { "id": "A013", "name": "Lydia", "branchId": "B003" },
-    { "id": "A014", "name": "Kevin", "branchId": "B003" },
-    { "id": "A015", "name": "Sam", "branchId": "B003" }
+    { "id": 12, "name": "Tom", "branchId": 3 },
+    { "id": 13, "name": "Lydia", "branchId": 3 },
+    { "id": 14, "name": "Kevin", "branchId": 3 },
+    { "id": 15, "name": "Sam", "branchId": 3 }
   ]
 }
