@@ -1,0 +1,60 @@
+{
+  "products": [
+    {
+      "id": "P001",
+      "name": "Personal Loan",
+      "category": "Loans",
+      "segment": "Retail",
+      "avgProcessingTimeDays": 3.2,
+      "revenuePerConversion": 15000
+    },
+    {
+      "id": "P002",
+      "name": "Car Loan",
+      "category": "Loans",
+      "segment": "Retail",
+      "avgProcessingTimeDays": 4.5,
+      "revenuePerConversion": 35000
+    },
+    {
+      "id": "P003",
+      "name": "Mortgage",
+      "category": "Loans",
+      "segment": "High Value",
+      "avgProcessingTimeDays": 14.0,
+      "revenuePerConversion": 90000
+    },
+    {
+      "id": "P004",
+      "name": "Credit Card",
+      "category": "Cards",
+      "segment": "Retail",
+      "avgProcessingTimeDays": 2.1,
+      "revenuePerConversion": 8000
+    },
+    {
+      "id": "P005",
+      "name": "Savings Account",
+      "category": "Accounts",
+      "segment": "Retail",
+      "avgProcessingTimeDays": 1.5,
+      "revenuePerConversion": 0
+    },
+    {
+      "id": "P006",
+      "name": "Business Account",
+      "category": "Accounts",
+      "segment": "SME",
+      "avgProcessingTimeDays": 2.5,
+      "revenuePerConversion": 0
+    },
+    {
+      "id": "P007",
+      "name": "SME Working Capital Loan",
+      "category": "Loans",
+      "segment": "SME",
+      "avgProcessingTimeDays": 5.0,
+      "revenuePerConversion": 45000
+    }
+  ]
+}

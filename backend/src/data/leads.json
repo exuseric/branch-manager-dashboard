@@ -1,61 +1,114 @@
 {
   "leads": [
     {
-      "date": "2025-11-01",
+      "id": "L001",
       "agentId": "A001",
-      "branchId": "B001",
       "productId": "P001",
-      "status": "Contacted",
-      "value": 5000
+      "customerName": "John Mwangi",
+      "status": "open",
+      "createdAt": "2025-01-05",
+      "lastUpdated": "2025-01-06",
+      "notes": "Requested loan details, reviewing documents.",
+      "revenue": 0
     },
     {
-      "date": "2025-11-02",
-      "agentId": "A002",
-      "branchId": "B002",
-      "productId": "P002",
-      "status": "Qualified",
-      "value": 1200
-    },
-    {
-      "date": "2025-11-03",
-      "agentId": "A003",
-      "branchId": "B001",
-      "productId": "P001",
-      "status": "Closed Won",
-      "value": 75000
-    },
-    { "date": "2025-11-03", "agentId": "A004", "branchId": "B003", "productId": "P003", "status": "New", "value": 300 },
-    {
-      "date": "2025-11-04",
+      "id": "L002",
       "agentId": "A001",
-      "branchId": "B002",
       "productId": "P002",
-      "status": "Contacted",
-      "value": 800
+      "customerName": "Grace Wairimu",
+      "status": "product/service sold",
+      "createdAt": "2025-01-03",
+      "lastUpdated": "2025-01-07",
+      "notes": "Approved and disbursed.",
+      "revenue": 35000
     },
     {
-      "date": "2025-11-05",
+      "id": "L003",
       "agentId": "A002",
-      "branchId": "B001",
-      "productId": "P001",
-      "status": "Closed Lost",
-      "value": 0
+      "productId": "P004",
+      "customerName": "Samuel Kariuki",
+      "status": "closed",
+      "createdAt": "2025-01-02",
+      "lastUpdated": "2025-01-04",
+      "notes": "Customer declined offer.",
+      "revenue": 0
     },
     {
-      "date": "2025-11-06",
+      "id": "L004",
       "agentId": "A003",
-      "branchId": "B003",
-      "productId": "P003",
-      "status": "Qualified",
-      "value": 1500
+      "productId": "P005",
+      "customerName": "Mary Auma",
+      "status": "to callback later",
+      "createdAt": "2025-01-10",
+      "lastUpdated": "2025-01-10",
+      "notes": "Customer asked to be contacted next week.",
+      "revenue": 0
     },
     {
-      "date": "2025-11-07",
+      "id": "L005",
       "agentId": "A004",
-      "branchId": "B001",
+      "productId": "P003",
+      "customerName": "Sharon Otieno",
+      "status": "product/service sold",
+      "createdAt": "2025-01-08",
+      "lastUpdated": "2025-01-12",
+      "notes": "Mortgage approved.",
+      "revenue": 90000
+    },
+    {
+      "id": "L006",
+      "agentId": "A006",
+      "productId": "P007",
+      "customerName": "Bright Foods Ltd",
+      "status": "open",
+      "createdAt": "2025-01-06",
+      "lastUpdated": "2025-01-06",
+      "notes": "Submitted financials, awaiting review.",
+      "revenue": 0
+    },
+    {
+      "id": "L007",
+      "agentId": "A005",
+      "productId": "P006",
+      "customerName": "Silverline Traders",
+      "status": "closed",
+      "createdAt": "2025-01-09",
+      "lastUpdated": "2025-01-09",
+      "notes": "Decided to stay with existing bank.",
+      "revenue": 0
+    },
+    {
+      "id": "L008",
+      "agentId": "A002",
       "productId": "P001",
-      "status": "Closed Won",
-      "value": 92000
+      "customerName": "Lucy Nduta",
+      "status": "to callback later",
+      "createdAt": "2025-01-11",
+      "lastUpdated": "2025-01-11",
+      "notes": "Requested call back after salary date.",
+      "revenue": 0
+    },
+    {
+      "id": "L009",
+      "agentId": "A003",
+      "productId": "P004",
+      "customerName": "Joseph Omondi",
+      "status": "product/service sold",
+      "createdAt": "2025-01-04",
+      "lastUpdated": "2025-01-06",
+      "notes": "Card approved and issued.",
+      "revenue": 8000
+    },
+    {
+      "id": "l010",
+      "agentId": "A004",
+      "productId": "P002",
+      "customerName": "Peter Wekesa",
+      "status": "open",
+      "createdAt": "2025-01-12",
+      "lastUpdated": "2025-01-12",
+      "notes": "Customer comparing rates with other banks.",
+      "revenue": 0
     }
   ]
 }
