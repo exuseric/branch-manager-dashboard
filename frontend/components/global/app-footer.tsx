@@ -19,7 +19,7 @@ export default function AppFooter() {
   return (
     <footer className="container">
       <div className="flex flex-col md:flex-row items-center justify-start gap-x-4 gap-y-8 bg-background rounded-md border border-neutral-200 p-4">
-        <p>&copy;&nbsp;optimus&nbsp;{new Date().getFullYear()}. All Rights Reserved.</p>
+        <p>&copy;&nbsp;optimus&nbsp;{typeof window !== undefined && new Date().getFullYear()}. All Rights Reserved.</p>
 
         <nav className="flex flex-row items-center justify-start gap-x-2">
           {links.map((link) => (

@@ -33,14 +33,14 @@ export default function TopbarNav() {
     },
   ];
   return (
-    <nav className="flex justify-start items-end h-full gap-x-2">
+    <nav className="flex flex-col md:flex-row md:justify-start md:items-end h-full gap-x-2">
       {menu.map((item) => (
         <Link
           key={item.id}
           href={item.url}
           data-active={item.id === active}
           onClick={() => setActive(item.id)}
-          className="flex items-center justify-center min-w-24 h-16 px-4 border-b-4 border-b-transparent data-[active=true]:border-b-primary data-[active=true]:text-primary data-[active=true]:font-semibold"
+          className="flex items-center md:justify-center min-w-24 h-16 px-4 border-b-4 border-b-transparent data-[active=true]:border-b-primary data-[active=true]:text-primary data-[active=true]:font-semibold"
         >
           {item.title}
         </Link>
