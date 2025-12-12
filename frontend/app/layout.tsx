@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Providers from "@/app/providers";
-import { AppSidebar } from "@/components/app-sidebar";
-import AppTopbar from "@/components/app-topbar/app-topbar";
+import { AppSidebar } from "@/components/global/app-sidebar/app-sidebar";
+import AppTopbar from "@/components/global/app-topbar/app-topbar";
+import AppFooter from "@/components/global/app-footer";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -33,6 +34,7 @@ export default function RootLayout({
           <main className="w-full bg-neutral-50 isolate h-full">
             <AppTopbar />
             {children}
+            <AppFooter />
           </main>
         </Providers>
       </body>

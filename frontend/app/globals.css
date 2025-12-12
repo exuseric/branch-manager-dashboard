@@ -179,7 +179,7 @@
 
 @layer utilities {
     .container {
-        @apply md:px-8;
+        @apply md:px-4;
     }
 
     .default-banner {

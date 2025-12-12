@@ -1,4 +1,4 @@
-import TopbarNav from "@/components/app-topbar/topbar-nav";
+import TopbarNav from "./topbar-nav";
 import TopbarNotification from "./topbar-notification";
 import TopbarSearch from "./topbar-search";
 import TopbarUserProfile from "./topbar-user-profile/topbar-user-profile";

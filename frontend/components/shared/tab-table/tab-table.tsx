@@ -1,10 +1,9 @@
 import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableRow } from "@/components/ui/table";
+import formatCurrency from "@/lib/format-currency";
 import { TrendDownIcon, TrendUpIcon } from "@phosphor-icons/react/dist/ssr";
 import { EllipsisVertical } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "./tabs";
-import formatCurrency from "@/lib/format-currency";
-import DataTable from "../table";
 
 export default function TabTable({ data }) {
   const branchRankings = data.map((agent) => ({
@@ -34,64 +33,68 @@ export default function TabTable({ data }) {
         </TabsTrigger>
       </TabsList>
       <TabsContent value="agent">
-        <DataTable>
-          {branchRankings.map((data) => (
-            <TableRow key={data.id} className="px-4">
-              <TableCell className="font-medium">{data.agentName}</TableCell>
-              <TableCell className="py-2">
-                <div className="flex flex-row items-center justify-start gap-x-1">
-                  <span>Target {data.target}</span>
-                  <span className="text-badge-green">
-                    <TrendUpIcon weight="fill" size={18} />
-                  </span>
-                </div>
-              </TableCell>
-              <TableCell className="py-2">
-                <div className="flex flex-row items-center justify-start gap-x-1">
-                  <span>Realised {data.realised}</span>
-                  <span className="text-destructive">
-                    <TrendDownIcon weight="fill" size={18} />
-                  </span>
-                </div>
-              </TableCell>
-              <TableCell className="py-2">
-                <Button variant="ghost" size="icon">
-                  <EllipsisVertical size={18} />
-                </Button>
-              </TableCell>
-            </TableRow>
-          ))}
-        </DataTable>
+        <Table>
+          <TableBody>
+            {branchRankings.map((data) => (
+              <TableRow key={data.id} className="px-4">
+                <TableCell className="font-medium">{data.agentName}</TableCell>
+                <TableCell className="py-2">
+                  <div className="flex flex-row items-center justify-start gap-x-1">
+                    <span>Target {data.target}</span>
+                    <span className="text-badge-green">
+                      <TrendUpIcon weight="fill" size={18} />
+                    </span>
+                  </div>
+                </TableCell>
+                <TableCell className="py-2">
+                  <div className="flex flex-row items-center justify-start gap-x-1">
+                    <span>Realised {data.realised}</span>
+                    <span className="text-destructive">
+                      <TrendDownIcon weight="fill" size={18} />
+                    </span>
+                  </div>
+                </TableCell>
+                <TableCell className="py-2">
+                  <Button variant="ghost" size="icon">
+                    <EllipsisVertical size={18} />
+                  </Button>
+                </TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
       </TabsContent>
       <TabsContent value="country">
-        <DataTable>
-          {countryRankings.map((data) => (
-            <TableRow key={data.id} className="px-4">
-              <TableCell className="font-medium">{data.agentName}</TableCell>
-              <TableCell className="py-2">
-                <div className="flex flex-row items-center justify-start gap-x-1">
-                  <span>Target {data.target}</span>
-                  <span className="text-badge-green">
-                    <TrendUpIcon weight="fill" size={18} />
-                  </span>
-                </div>
-              </TableCell>
-              <TableCell className="py-2">
-                <div className="flex flex-row items-center justify-start gap-x-1">
-                  <span>Realised {data.realised}</span>
-                  <span className="text-destructive">
-                    <TrendDownIcon weight="fill" size={18} />
-                  </span>
-                </div>
-              </TableCell>
-              <TableCell className="py-2">
-                <Button variant="ghost" size="icon">
-                  <EllipsisVertical size={18} />
-                </Button>
-              </TableCell>
-            </TableRow>
-          ))}
-        </DataTable>
+        <Table>
+          <TableBody>
+            {countryRankings.map((data) => (
+              <TableRow key={data.id} className="px-4">
+                <TableCell className="font-medium">{data.agentName}</TableCell>
+                <TableCell className="py-2">
+                  <div className="flex flex-row items-center justify-start gap-x-1">
+                    <span>Target {data.target}</span>
+                    <span className="text-badge-green">
+                      <TrendUpIcon weight="fill" size={18} />
+                    </span>
+                  </div>
+                </TableCell>
+                <TableCell className="py-2">
+                  <div className="flex flex-row items-center justify-start gap-x-1">
+                    <span>Realised {data.realised}</span>
+                    <span className="text-destructive">
+                      <TrendDownIcon weight="fill" size={18} />
+                    </span>
+                  </div>
+                </TableCell>
+                <TableCell className="py-2">
+                  <Button variant="ghost" size="icon">
+                    <EllipsisVertical size={18} />
+                  </Button>
+                </TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
       </TabsContent>
     </Tabs>
   );

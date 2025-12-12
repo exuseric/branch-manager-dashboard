@@ -8,7 +8,7 @@ import {
 } from "@/components/shared/data-section";
 import DropdownFilter from "@/components/shared/dropdown-filter";
 import { Button } from "@/components/ui/button";
-import { Table, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { EllipsisVertical } from "lucide-react";
 
 const barChartData = [
@@ -80,25 +80,25 @@ export default function AgentPerformance() {
       </LeftSection>
 
       <RightSection className="p-0">
+        <header className="p-4 border-b border-b-neutral-200">
+          <h3>Top Performing Agents</h3>
+        </header>
         <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead>Top Performing Agents</TableHead>
-            </TableRow>
-          </TableHeader>
-          {Array.from({ length: 6 }).map((_, idx) => (
-            <TableRow key={idx} className="px-1">
-              <TableCell className="py-2 text-sm">Jane Doe</TableCell>
-              <TableCell className="py-2 text-sm">3.48 (days) TAT</TableCell>
-              <TableCell className="py-2 text-sm">1% Conversion Rate</TableCell>
-              <TableCell className="py-2 text-sm">Branch</TableCell>
-              <TableCell className="py-2 text-sm">
-                <Button variant="ghost" size="icon">
-                  <EllipsisVertical size={18} />
-                </Button>
-              </TableCell>
-            </TableRow>
-          ))}
+          <TableBody>
+            {Array.from({ length: 6 }).map((_, idx) => (
+              <TableRow key={idx} className="px-1">
+                <TableCell className="py-2 text-sm">Jane Doe</TableCell>
+                <TableCell className="py-2 text-sm">3.48 (days) TAT</TableCell>
+                <TableCell className="py-2 text-sm">1% Conversion Rate</TableCell>
+                <TableCell className="py-2 text-sm">Branch</TableCell>
+                <TableCell className="py-2 text-sm">
+                  <Button variant="ghost" size="icon">
+                    <EllipsisVertical size={18} />
+                  </Button>
+                </TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
         </Table>
       </RightSection>
     </DataSection>

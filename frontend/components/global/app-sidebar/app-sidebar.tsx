@@ -10,10 +10,10 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarRail,
-} from "@/components/ui/sidebar";
-import Link from "next/link";
-import { Badge } from "./ui/badge";
+} from "./sidebar";
+import { Badge } from "./badge";
 import { Activity } from "react";
+import Link from "next/link";
 import Image from "next/image";
 
 const data = {

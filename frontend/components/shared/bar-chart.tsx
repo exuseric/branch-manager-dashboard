@@ -34,13 +34,14 @@ export default function BarChart({
   return (
     <Bar
       width={800}
-      height={400}
+      height={300}
       data={data}
       indexBy={indexKey}
       keys={[valueKey]}
       groupMode="grouped"
       valueScale={{ type: "linear", nice: true, round: false, min: 0, max: maxY, reverse: false, clamp: false }}
-      axisLeft={{ tickValues: ticks, format: (v) => `${v / 1000}K` }}
+      axisLeft={{ tickSize: 0, tickValues: ticks, format: (v) => `${v / 1000}K` }}
+      axisBottom={{ tickSize: 0, tickPadding: 12 }}
       innerPadding={4}
       padding={0.8}
       enableLabel={false}
