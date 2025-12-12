@@ -1,6 +1,6 @@
 "use client";
 
-import { Line } from "@nivo/line";
+import { ResponsiveLine } from "@nivo/line";
 type chartData = {
   id: string;
   color: string;
@@ -33,26 +33,27 @@ export default function LineChart({ data, legend = true }: { data: chartData[]; 
     : {};
 
   return (
-    <Line
-      data={data}
-      width={800}
-      height={300}
-      margin={{ top: 60, right: 10, bottom: 40, left: 30 }}
-      yScale={{
-        type: "linear",
-        min: 0,
-        max: maxY,
-        reverse: false,
-      }}
-      curve="cardinal"
-      axisLeft={{ tickSize: 0, tickPadding: 8, format: (v) => `${v / 1000}K`, tickValues: ticks }}
-      enableGridX={false}
-      lineWidth={8}
-      enablePoints={false}
-      enableTouchCrosshair={true}
-      useMesh={true}
-      colors={(data) => data.color}
-      {...legendConfig}
-    />
+    <div className="h-75">
+      <ResponsiveLine
+        data={data}
+        defaultHeight={300}
+        margin={{ top: 60, right: 10, bottom: 40, left: 30 }}
+        yScale={{
+          type: "linear",
+          min: 0,
+          max: maxY,
+          reverse: false,
+        }}
+        curve="cardinal"
+        axisLeft={{ tickSize: 0, tickPadding: 8, format: (v) => `${v / 1000}K`, tickValues: ticks }}
+        enableGridX={false}
+        lineWidth={8}
+        enablePoints={false}
+        enableTouchCrosshair={true}
+        useMesh={true}
+        colors={(data) => data.color}
+        {...legendConfig}
+      />
+    </div>
   );
 }

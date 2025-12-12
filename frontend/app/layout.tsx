@@ -1,10 +1,10 @@
+import Providers from "@/app/providers";
+import AppFooter from "@/components/global/app-footer";
+import { AppSidebar } from "@/components/global/app-sidebar/app-sidebar";
+import AppTopbar from "@/components/global/app-topbar/app-topbar";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import Providers from "@/app/providers";
-import { AppSidebar } from "@/components/global/app-sidebar/app-sidebar";
-import AppTopbar from "@/components/global/app-topbar/app-topbar";
-import AppFooter from "@/components/global/app-footer";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",

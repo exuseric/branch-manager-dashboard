@@ -29,7 +29,7 @@ const stats = [
 
 export default function StatsBanner() {
   return (
-    <div className="stats-banner default-banner">
+    <div className="stats-banner default-banner  gap-y-8">
       {stats.map((stat, idx) => (
         <Stat idx={idx} data={stat} key={idx} />
       ))}

@@ -25,8 +25,8 @@ const actions = [
 
 export default function InfoBanner() {
   return (
-    <div className="info-banner default-banner bg-linear-to-r from-gradient-stop-1 to-gradient-stop-2 text-white gap-x-8 py-8!">
-      <div className="pr-12 flex flex-row items-start gap-x-12">
+    <div className="info-banner default-banner bg-linear-to-r from-gradient-stop-1 to-gradient-stop-2 text-white gap-x-8 py-12! md:py-8! gap-y-12">
+      <div className="pr-12 flex flex-col md:flex-row items-start gap-y-8 md:gap-x-12">
         {info.map((data, idx) => (
           <article className="max-w-[40ch]" key={idx}>
             <h3 className="capitalize font-bold text-lg mb-3">{data.title}</h3>
