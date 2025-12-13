@@ -1,13 +1,8 @@
-import {
-  DataSection,
-  LeftSection,
-  SectionFilters,
-  SectionHeader,
-  RightSection,
-} from "@/components/shared/data-section";
-import DropdownFilter from "@/components/shared/dropdown-filter";
+import { getBranchWithLeadsAction } from "@/app/(pages)/(homepage)/actions/actions";
+import { DataSection, LeftSection, RightSection, SectionHeader } from "@/components/shared/data-section";
 import LineChart from "@/components/shared/line-chart";
 import TabTable from "@/components/shared/tab-table/tab-table";
+import { getLeadsRevenueData } from "@/lib/utils";
 
 const lineChartData = [
   {
@@ -126,7 +121,13 @@ export const rankings = [
   },
 ];
 
-export default function RevenueByBranch() {
+export default async function RevenueByBranch() {
+  const { leads } = await getBranchWithLeadsAction();
+
+  const lineChartData = getLeadsRevenueData(leads);
+
+  console.log(lineChartData);
+
   return (
     <DataSection>
       <LeftSection>

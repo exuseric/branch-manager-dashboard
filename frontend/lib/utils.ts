@@ -1,6 +1,7 @@
 import { Lead } from "@/types";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
+import { groupByDay, toOrdinal } from "./format-date-data";
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
@@ -41,4 +42,75 @@ export function getDonutChartData(leads: Lead[]) {
     value,
     color: COLORS[status],
   }));
+}
+export function getLeadsConversionData(leads: Lead[]) {
+  const groupedByDay = groupByDay(leads);
+  const sortedDays = Object.keys(groupedByDay).sort((a, b) => new Date(a).getTime() - new Date(b).getTime());
+
+  const leadsSeries = sortedDays.map((date) => ({
+    x: toOrdinal(new Date(date).getDate()),
+    y: groupedByDay[date].length,
+  }));
+
+  const conversionSeries = sortedDays.map((date) => {
+    const dayLeads = groupedByDay[date];
+    const converted = dayLeads.filter(
+      (lead: Lead) => lead.contacted === true || lead.status === "closed" || lead.status === "product/service sold",
+    ).length;
+    return {
+      x: toOrdinal(new Date(date).getDate()),
+      y: Math.round((converted / dayLeads.length) * 100), // percentage
+    };
+  });
+
+  return [
+    {
+      id: "Leads",
+      color: "var(--chart-1)",
+      data: leadsSeries,
+    },
+    {
+      id: "Conversion rate",
+      color: "var(--chart-5)",
+      data: conversionSeries,
+    },
+  ];
+}
+
+export function getLeadsRevenueData(leads: Lead[]) {
+  const groupedByDay = groupByDay(leads);
+  const sortedDays = Object.keys(groupedByDay).sort((a, b) => new Date(a).getTime() - new Date(b).getTime());
+
+  const leadsSeries = sortedDays.map((date) => ({
+    x: toOrdinal(new Date(date).getDate()),
+    y: groupedByDay[date].length,
+  }));
+
+  const revenueSeries = sortedDays.map((date) => {
+    const dayLeads = groupedByDay[date];
+    const converted = dayLeads.filter(
+      (lead: Lead) =>
+        (lead.contacted === true || lead.status === "closed" || lead.status === "product/service sold") &&
+        lead.revenue > 0,
+    );
+    const revenue = converted.reduce((acc, lead) => acc + lead.revenue, 0);
+
+    return {
+      x: toOrdinal(new Date(date).getDate()),
+      y: revenue,
+    };
+  });
+
+  return [
+    {
+      id: "Leads",
+      color: "var(--chart-4)",
+      data: leadsSeries,
+    },
+    {
+      id: "Revenue",
+      color: "var(--chart-1)",
+      data: revenueSeries,
+    },
+  ];
 }
