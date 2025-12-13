@@ -6,12 +6,12 @@ import { getAgentStatsAction } from "@/app/(pages)/(homepage)/actions/actions";
 import { useDataStore } from "@/store/data-store";
 import StatCard from "./stat-card";
 import StatSkeleton from "./stats-skeleton";
+import { QueryError } from "@/components/shared/query-error";
 import type { Stats } from "@/types";
 import getCurrentUser from "@/lib/get-current-user";
 
-export default function Stats({ defaultData }: { defaultData: Stats[] }) {
+export default function Stat({ defaultData }: { defaultData: Stats[] }) {
   const storeData = useDataStore((state) => state.data);
-
   const [agentId, setAgentId] = useState<string | null>(null);
 
   useEffect(() => {
@@ -27,7 +27,7 @@ export default function Stats({ defaultData }: { defaultData: Stats[] }) {
     findAgentId();
   }, [storeData]);
 
-  const { data, isLoading, isFetching } = useQuery({
+  const { data, isLoading, isFetching, error, refetch } = useQuery({
     queryKey: ["stats", agentId],
     queryFn: async () => {
       if (!agentId) return defaultData;
@@ -36,7 +36,13 @@ export default function Stats({ defaultData }: { defaultData: Stats[] }) {
     },
     initialData: defaultData,
     enabled: !!agentId,
+    retry: 2,
+    retryDelay: 1000,
   });
+
+  if (error) {
+    return <QueryError error={error as Error} reset={() => refetch()} title="Failed to load statistics" />;
+  }
 
   const stats = data ?? defaultData;
 
@@ -44,7 +50,9 @@ export default function Stats({ defaultData }: { defaultData: Stats[] }) {
     <>
       {isFetching
         ? Array.from({ length: stats.length || 4 }).map((_, idx) => <StatSkeleton key={idx} />)
-        : stats.map((stat: Stats, idx: number) => <StatCard idx={idx} data={stat} key={idx} />)}
+        : stats.map((stat, idx) => (
+          <StatCard idx={idx} data={stat as Stats} key={idx} />
+        ))}
     </>
   );
 }
