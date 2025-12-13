@@ -1,29 +1,7 @@
 import { formatAgentStats } from "@/lib/format-agent-stats";
+import { handleResponse } from "@/lib/handle-response";
 import { Agent, Stats } from "@/types";
 import { cache } from "react";
-
-class ApiError extends Error {
-  constructor(
-    message: string,
-    public status: number,
-    public statusText: string
-  ) {
-    super(message);
-    this.name = "ApiError";
-  }
-}
-
-async function handleResponse<T>(res: Response): Promise<T> {
-  if (!res.ok) {
-    const errorText = await res.text().catch(() => res.statusText);
-    throw new ApiError(
-      errorText || `API request failed with status ${res.status}`,
-      res.status,
-      res.statusText
-    );
-  }
-  return res.json();
-}
 
 export const fetchAgent = cache(async (id: Agent["id"]) => {
   try {
