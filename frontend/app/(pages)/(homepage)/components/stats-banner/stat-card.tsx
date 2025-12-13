@@ -1,4 +1,4 @@
-import { AgentStatsFormatted } from "@/types";
+import { Stats } from "@/types";
 import { CaretDownIcon, CaretUpIcon } from "@phosphor-icons/react/dist/ssr";
 
 const theme: Record<string, string> = {
@@ -8,7 +8,7 @@ const theme: Record<string, string> = {
   "3": "bg-green-500/20 text-green-500",
 };
 
-export default function StatCard({ data, idx }: { data: AgentStatsFormatted; idx: number }) {
+export default function StatCard({ data, idx }: { data: Stats; idx: number }) {
   return (
     <div className="flex flex-row items-center justify-start gap-x-4">
       <div

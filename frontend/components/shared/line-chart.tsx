@@ -1,5 +1,6 @@
 "use client";
 
+import { generateTickSteps } from "@/lib/utils";
 import { ResponsiveLine } from "@nivo/line";
 type chartData = {
   id: string;
@@ -11,8 +12,8 @@ type chartData = {
 };
 
 export default function LineChart({ data, legend = true }: { data: chartData[]; legend?: boolean }) {
-  const TICK_STEP = 1000;
   const maxY = Math.max(...data.flatMap((series) => series.data.map((point) => point.y)));
+  const TICK_STEP = generateTickSteps(maxY, 6);
   const ticks = Array.from({ length: Math.ceil(maxY / TICK_STEP) + 1 }, (_, i) => i * TICK_STEP);
 
   const legendConfig = legend

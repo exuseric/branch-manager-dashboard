@@ -6,10 +6,10 @@ import { getAgentStatsAction } from "@/app/(pages)/(homepage)/actions/actions";
 import { useDataStore } from "@/store/data-store";
 import StatCard from "./stat-card";
 import StatSkeleton from "./stats-skeleton";
-import type { AgentStatsFormatted } from "@/types";
+import type { Stats } from "@/types";
 import getCurrentUser from "@/lib/get-current-user";
 
-export default function Stats({ defaultData }: { defaultData: AgentStatsFormatted[] }) {
+export default function Stats({ defaultData }: { defaultData: Stats[] }) {
   const storeData = useDataStore((state) => state.data);
 
   const [agentId, setAgentId] = useState<string | null>(null);
@@ -44,7 +44,7 @@ export default function Stats({ defaultData }: { defaultData: AgentStatsFormatte
     <>
       {isFetching
         ? Array.from({ length: stats.length || 4 }).map((_, idx) => <StatSkeleton key={idx} />)
-        : stats.map((stat: AgentStatsFormatted, idx: number) => <StatCard idx={idx} data={stat} key={idx} />)}
+        : stats.map((stat: Stats, idx: number) => <StatCard idx={idx} data={stat} key={idx} />)}
     </>
   );
 }
