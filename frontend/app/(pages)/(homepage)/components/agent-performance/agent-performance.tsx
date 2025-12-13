@@ -1,15 +1,15 @@
 import BarChart from "@/components/shared/bar-chart";
-import {
-  DataSection,
-  LeftSection,
-  RightSection,
-  SectionFilters,
-  SectionHeader,
-} from "@/components/shared/data-section";
-import DropdownFilter from "@/components/shared/dropdown-filter";
+import { DataSection, LeftSection, RightSection, SectionHeader } from "@/components/shared/data-section";
 import { Button } from "@/components/ui/button";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { Table, TableBody, TableCell, TableRow } from "@/components/ui/table";
 import { EllipsisVertical } from "lucide-react";
+import {
+  getAgentsAction,
+  getAgentStatsAction,
+  getBranchAction,
+  getBranchWithAgentsAction,
+} from "../../actions/actions";
+import { Agent, AgentQueryResult } from "@/types";
 
 const barChartData = [
   {
@@ -66,7 +66,11 @@ const barChartData = [
   },
 ];
 
-export default function AgentPerformance() {
+export default async function AgentPerformance() {
+  const data = await getAgentsAction();
+
+  const barChartData = data.map(({ agent }) => ({ agent: agent.name, performance: agent.stats.totalLeads * 10000 }));
+
   return (
     <DataSection>
       <LeftSection>
@@ -83,24 +87,32 @@ export default function AgentPerformance() {
         <header className="p-4 border-b border-b-neutral-200">
           <h3>Top Performing Agents</h3>
         </header>
-        <Table>
-          <TableBody>
-            {Array.from({ length: 6 }).map((_, idx) => (
-              <TableRow key={idx} className="px-1">
-                <TableCell className="py-2 text-sm">Jane Doe</TableCell>
-                <TableCell className="py-2 text-sm">3.48 (days) TAT</TableCell>
-                <TableCell className="py-2 text-sm">1% Conversion Rate</TableCell>
-                <TableCell className="py-2 text-sm">Branch</TableCell>
-                <TableCell className="py-2 text-sm">
-                  <Button variant="ghost" size="icon">
-                    <EllipsisVertical size={18} />
-                  </Button>
-                </TableCell>
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
+        <div className="max-h-75 overflow-y-auto">
+          <Table>
+            <TableBody>
+              {data.map((agent, idx) => (
+                <TableRow key={idx} className="px-1">
+                  <TableCell className="py-2 text-sm">{agent.agent.name}</TableCell>
+                  <TableCell className="py-2 text-sm">{agent.agent.stats.turnaroundDays} (days) TAT</TableCell>
+                  <TableCell className="py-2 text-sm">{agent.agent.stats.conversionRate}% Conversion Rate</TableCell>
+                  {/*<TableCell className="py-2 text-sm">{async () => await agentBranch(agent.agent.branchId)}</TableCell>*/}
+                  <BranchCell branchId={agent.agent.branchId} />
+                  <TableCell className="py-2 text-sm">
+                    <Button variant="ghost" size="icon">
+                      <EllipsisVertical size={18} />
+                    </Button>
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </div>
       </RightSection>
     </DataSection>
   );
+}
+
+async function BranchCell({ branchId }: { branchId: number }) {
+  const branch = await getBranchAction(branchId);
+  return <TableCell className="py-2 text-sm">{branch.name}</TableCell>;
 }

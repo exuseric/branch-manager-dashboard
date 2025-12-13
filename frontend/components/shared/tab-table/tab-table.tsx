@@ -4,8 +4,12 @@ import formatCurrency from "@/lib/format-currency";
 import { TrendDownIcon, TrendUpIcon } from "@phosphor-icons/react/dist/ssr";
 import { EllipsisVertical } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "./tabs";
+import { getBranchWithAgentsAction } from "@/app/(pages)/(homepage)/actions/actions";
 
-export default function TabTable({ data }) {
+export default async function TabTable({ data }) {
+  const branchAgent = await getBranchWithAgentsAction();
+  console.log(branchAgent);
+
   const branchRankings = data.map((agent) => ({
     id: agent.id,
     agentName: agent.agentName,
@@ -23,7 +27,7 @@ export default function TabTable({ data }) {
   }));
 
   return (
-    <Tabs defaultValue="account" className="w-full bg-background">
+    <Tabs defaultValue="agent" className="w-full bg-background">
       <TabsList className="w-full">
         <TabsTrigger value="agent" className="w-full">
           Branch Agent Ranking

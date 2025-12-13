@@ -1,38 +1,15 @@
-import { getBranchWithLeadsAction } from "@/app/(pages)/(homepage)/actions/actions";
-import { DataSection, LeftSection, RightSection, SectionHeader } from "@/components/shared/data-section";
+import { getBranchesAction, getBranchWithLeadsAction } from "@/app/(pages)/(homepage)/actions/actions";
+import {
+  DataSection,
+  LeftSection,
+  RightSection,
+  SectionFilters,
+  SectionHeader,
+} from "@/components/shared/data-section";
 import LineChart from "@/components/shared/line-chart";
 import TabTable from "@/components/shared/tab-table/tab-table";
 import { getLeadsRevenueData } from "@/lib/utils";
-
-const lineChartData = [
-  {
-    id: "Conversion rate",
-
-    color: "var(--chart-4)",
-    data: [
-      { x: "1st", y: 300 },
-      { x: "2nd", y: 2600 },
-      { x: "3rd", y: 1800 },
-      { x: "4th", y: 2400 },
-      { x: "5th", y: 4800 },
-      { x: "6th", y: 2700 },
-      { x: "7th", y: 3900 },
-    ],
-  },
-  {
-    id: "Leads",
-    color: "var(--chart-1)",
-    data: [
-      { x: "1st", y: 800 },
-      { x: "2nd", y: 4200 },
-      { x: "3rd", y: 2800 },
-      { x: "4th", y: 3300 },
-      { x: "5th", y: 6000 },
-      { x: "6th", y: 4100 },
-      { x: "7th", y: 5000 },
-    ],
-  },
-];
+import DropdownFilter from "@/components/shared/dropdown-filter";
 
 export const rankings = [
   {
@@ -123,19 +100,29 @@ export const rankings = [
 
 export default async function RevenueByBranch() {
   const { leads } = await getBranchWithLeadsAction();
-
+  const branchData = await getBranchesAction();
+  const branches = branchData.map(({ branch }) => branch);
   const lineChartData = getLeadsRevenueData(leads);
 
-  console.log(lineChartData);
+  const filters = [
+    {
+      id: "branches-filter",
+      label: "Branch",
+      paramKey: "branchId",
+      values: branches,
+    },
+  ];
 
   return (
     <DataSection>
       <LeftSection>
         <SectionHeader>
           <h3>Revenue by branch</h3>
-          {/* <SectionFilters>
-            <DropdownFilter label="Branch" />
-          </SectionFilters> */}
+          <SectionFilters>
+            {filters.map((filter) => (
+              <DropdownFilter key={filter.id} label={filter.label} filters={filter.values} paramKey={filter.paramKey} />
+            ))}
+          </SectionFilters>
         </SectionHeader>
         <LineChart data={lineChartData} legend={false} />
       </LeftSection>

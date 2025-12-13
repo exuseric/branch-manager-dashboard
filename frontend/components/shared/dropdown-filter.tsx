@@ -10,12 +10,10 @@ export default function DropdownFilter({
   label,
   filters = [],
   paramKey,
-  allParamKeys,
 }: {
   label: string;
   filters: any[];
   paramKey: string;
-  allParamKeys: string[];
 }) {
   const selectedValue = useFilterStore((state) => state.filters[paramKey] ?? "");
   const setFilter = useFilterStore((state) => state.setFilter);

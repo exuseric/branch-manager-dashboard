@@ -36,19 +36,11 @@ export default async function DropdownFilters() {
     },
   ];
 
-  const allParamKeys = filters.map((f) => f.paramKey);
-
   return (
     <>
       <CalendarFilter />
       {filters.map((filter) => (
-        <DropdownFilter
-          key={filter.id}
-          label={filter.label}
-          filters={filter.values}
-          paramKey={filter.paramKey}
-          allParamKeys={allParamKeys}
-        />
+        <DropdownFilter key={filter.id} label={filter.label} filters={filter.values} paramKey={filter.paramKey} />
       ))}
     </>
   );

@@ -59,7 +59,7 @@ export function getLeadsConversionData(leads: Lead[]) {
     ).length;
     return {
       x: toOrdinal(new Date(date).getDate()),
-      y: Math.round((converted / dayLeads.length) * 100), // percentage
+      y: converted,
     };
   });
 
