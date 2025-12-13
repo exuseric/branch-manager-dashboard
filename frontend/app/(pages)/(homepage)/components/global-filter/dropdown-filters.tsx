@@ -1,14 +1,25 @@
 import DropdownFilter from "@/components/shared/dropdown-filter";
 import { CalendarFilter } from "./calendar-filter";
+import { getAgentsAction } from "@/app/(pages)/(homepage)/actions/actions";
 
-const filters = ["Agent", "Branch", "Product", "Segment", "Campaign"];
+export default async function DropdownFilters() {
+  const data = await getAgentsAction()
+  const agents = data.map(({ agent }) => agent)
+  
+  const filters = [{
+    id: "agents-filter",
+    label: "Agent",
+    paramKey: "agentId",
+    values: agents
+  }]
 
-export default function DropdownFilters() {
+  const allParamKeys = filters.map((f) => f.paramKey);
+
   return (
     <>
       <CalendarFilter />
-      {filters.map((filter, idx) => (
-        <DropdownFilter key={idx} label={filter} />
+      {filters.map((filter) => (
+        <DropdownFilter key={filter.id} label={filter.label} filters={filter.values} paramKey={filter.paramKey} allParamKeys={allParamKeys} />
       ))}
     </>
   );

@@ -9,6 +9,9 @@ import {
 import DonutChart from "@/components/shared/donut-chart";
 import DropdownFilter from "@/components/shared/dropdown-filter";
 import LineChart from "@/components/shared/line-chart";
+import { fetchAgentStats } from "@/data-access/agents";
+import { AgentStats } from "@/types";
+import { getAgentStatsAction } from "@/app/(pages)/(homepage)/actions/actions";
 
 const donutChartData = [
   {
@@ -66,16 +69,19 @@ export const lineChartData = [
   },
 ];
 
-export default function LeadsByBranch() {
+export default async function LeadsByBranch() {
+  const { unformatted: stats } = await getAgentStatsAction()
+  const leads = await fetch
+  
   return (
     <DataSection>
       <LeftSection>
         <SectionHeader>
           <h3>Leads by branch</h3>
-          <SectionFilters>
+          {/* <SectionFilters>
             <DropdownFilter label="Branch" />
             <DropdownFilter label="Filter By..." />
-          </SectionFilters>
+          </SectionFilters> */}
         </SectionHeader>
         <LineChart data={lineChartData} />
       </LeftSection>
@@ -83,8 +89,8 @@ export default function LeadsByBranch() {
         <ChartSectionHeader>
           <Heading>
             <h3>Leads Status</h3>
-            <p className="uppercase text-sm">
-              Total Leads: {donutChartData.reduce((acc, curr) => acc + curr.value, 0)}
+            <p className="uppercase text-sm font-semibold">
+              Total Leads: {stats.totalLeads}
             </p>
           </Heading>
         </ChartSectionHeader>

@@ -1,13 +1,12 @@
-import { Button } from "@/components/ui/button";
+import ApplyFilter from "./apply-filter";
 import DropdownFilters from "./dropdown-filters";
 
-export default function GlobalFilter() {
+export default async function GlobalFilter({ searchParams }: { searchParams: Record<string, string> }) {
+  const params = await searchParams
   return (
     <div className="global-filter default-banner flex-row! flex-wrap! gap-4!">
       <DropdownFilters />
-      <Button variant="default" size="lg" className="w-full md:w-fit">
-        Apply Filter
-      </Button>
+      <ApplyFilter searchParams={params} />
     </div>
   );
 }

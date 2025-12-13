@@ -8,11 +8,7 @@ export type ErrorResponse = {
   error: string;
 };
 
-export type Agent = {
-  id: number;
-  name: string;
-  branchId: string;
-};
+
 
 export type Lead = {
   id: number;

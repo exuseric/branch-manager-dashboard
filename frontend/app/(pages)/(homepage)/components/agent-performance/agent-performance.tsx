@@ -72,9 +72,9 @@ export default function AgentPerformance() {
       <LeftSection>
         <SectionHeader>
           <h3>Agent Performance</h3>
-          <SectionFilters>
+          {/* <SectionFilters>
             <DropdownFilter label="Branch" />
-          </SectionFilters>
+          </SectionFilters> */}
         </SectionHeader>
         <BarChart data={barChartData} legend={false} indexKey="agent" valueKey="performance" />
       </LeftSection>

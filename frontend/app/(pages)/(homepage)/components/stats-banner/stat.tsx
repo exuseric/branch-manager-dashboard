@@ -1,30 +1,50 @@
-import { CaretDownIcon, CaretUpIcon } from "@phosphor-icons/react/dist/ssr";
+"use client";
 
-const theme: Record<string, string> = {
-  "0": "bg-blue-500/20 text-blue-500",
-  "1": "bg-red-500/20 text-red-500",
-  "2": "bg-yellow-500/20 text-yellow-500",
-  "3": "bg-green-500/20 text-green-500",
-};
+import { useEffect, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { getAgentStatsAction } from "@/app/(pages)/(homepage)/actions/actions";
+import { useDataStore } from "@/store/data-store";
+import StatCard from "./stat-card";
+import StatSkeleton from "./stats-skeleton";
+import type { AgentStatsFormatted } from "@/types";
+import getCurrentUser from "@/lib/get-current-user";
 
-export default function Stat({ data, idx }: { data: Record<string, string>; idx: number }) {
+export default function Stats({ defaultData }: { defaultData: AgentStatsFormatted[] }) {
+  const storeData = useDataStore((state) => state.data);
+
+  const [agentId, setAgentId] = useState<string | null>(null);
+
+  useEffect(() => {
+    const findAgentId = async () => {
+      const agent = storeData.find((item) => item.agent)?.agent;
+      if (agent) {
+        setAgentId(agent.id);
+      } else {
+        const currentUser = await getCurrentUser();
+        setAgentId(currentUser.id);
+      }
+    };
+    findAgentId();
+  }, [storeData]);
+
+  const { data, isLoading, isFetching } = useQuery({
+    queryKey: ["stats", agentId],
+    queryFn: async () => {
+      if (!agentId) return defaultData;
+      const { formatted } = await getAgentStatsAction(agentId);
+      return formatted;
+    },
+    initialData: defaultData,
+    enabled: !!agentId,
+  });
+
+  const stats = data ?? defaultData;
+
   return (
-    <div className="flex flex-row items-center justify-start gap-x-4">
-      <div
-        className={`pulse ${theme[String(idx)]} size-9 rounded-full relative before:bg-current before:content-[''] before:rounded-full before:absolute before:inset-x-0 before:size-3 before:top-1/2 before:left-1/2 before:-translate-1/2`}
-      ></div>
-      <div className="flex flex-col items-start justify-center">
-        <h2 className="text-2xl font-bold text-primary flex flex-row items-end justify-start">
-          <span>{data.title}</span>
-          {data.trend == "up" ? (
-            <CaretUpIcon weight="fill" className="fill-badge-green" size={16} />
-          ) : data.trend == "down" ? (
-            <CaretDownIcon weight="fill" className="fill-red-500" size={16} />
-          ) : null}
-        </h2>
-        <p className="text-xs  text-neutral-500 font-medium">{data.description}</p>
-        <p className="text-xs text-neutral-500 mt-2">{data.detail}</p>
-      </div>
-    </div>
+    <>
+      {isFetching
+        ? Array.from({ length: stats.length || 4 }).map((_, idx) => <StatSkeleton key={idx} />)
+        : stats.map((stat: AgentStatsFormatted, idx: number) => <StatCard idx={idx} data={stat} key={idx} />)}
+    </>
   );
 }

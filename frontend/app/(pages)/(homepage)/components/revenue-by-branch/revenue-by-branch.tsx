@@ -132,9 +132,9 @@ export default function RevenueByBranch() {
       <LeftSection>
         <SectionHeader>
           <h3>Revenue by branch</h3>
-          <SectionFilters>
+          {/* <SectionFilters>
             <DropdownFilter label="Branch" />
-          </SectionFilters>
+          </SectionFilters> */}
         </SectionHeader>
         <LineChart data={lineChartData} legend={false} />
       </LeftSection>

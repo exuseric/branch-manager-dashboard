@@ -1,24 +1,13 @@
 import { db } from "@/data/index.ts";
-import type { DashboardFilters, Lead } from "@/types.ts";
-import { conversionRate, contacedtLeads, turnaroundDays } from "@/utils/aggregators.ts";
+import type { Lead } from "@/types.ts";
+import type { Agent } from "@/types/agent-types.ts";
+import { contacedtLeads, conversionRate, turnaroundDays } from "@/utils/aggregators.ts";
 
-export function filterByAgentId(id: DashboardFilters["agentId"]) {
-  const agent = db.agents.find((agent) => agent.id === Number(id));
-  const branch = db.branches.filter((branch) => branch.id === Number(agent?.branchId));
-  const leads = db.leads.filter((lead) => lead.agentId === Number(id));
-  const products = db.products.filter((product) => leads.some((lead) => lead.productId === product.id));
-
-  const result = {
-    agent,
-    branch,
-    leads,
-    products,
-    totalLeads: leads.length,
-    contactedLeads: contacedtLeads(leads),
-    conversionRate: conversionRate(leads),
-    turnaroundDays: turnaroundDays(leads),
-  };
-  return result;
+export const filterByAgent = {
+  agent: (id: Agent["id"]) => db.agents.find((agent) => agent.id === Number(id)),
+  branch: (agentBranchId: Agent["branchId"]) => db.branches.filter((branch) => branch.id === Number(agentBranchId)),
+  leads: (id: Agent["id"]) => db.leads.filter((lead) => lead.agentId === Number(id)),
+  products: (leads: Lead[]) => db.products.filter((product) => leads.some((lead: Lead) => lead.productId === product.id))
 }
 
 export function convertedLeads(leads: Lead[]) {

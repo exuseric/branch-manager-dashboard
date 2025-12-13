@@ -1,4 +1,5 @@
 import type { Lead } from "@/types.ts";
+import type { Agent, AgentRequestState } from "@/types/agent-types.ts";
 import { convertedLeads } from "@/utils/filters.ts";
 
 export function conversionRate(leads: Lead[]): number {
@@ -31,5 +32,8 @@ export function turnaroundDays(leads: Lead[]) {
     return sum + diffDays;
   }, 0);
 
-  return +(totalDays / convertedLeads.length).toFixed(2);
+  return +(totalDays / converted.length).toFixed(2);
 }
+
+
+
